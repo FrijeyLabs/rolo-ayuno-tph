@@ -10,7 +10,7 @@
 <meta property="og:title" content="Rolo de Ayuno y Oración — Tiempo Para Hombres">
 <meta property="og:description" content="Escoge tus días. Sin cuenta, sin contraseña: pones tu nombre y ya.">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🙏</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧎‍♂️</text></svg>">
 
 <script>
   /* El tema escogido se aplica antes de pintar, para que no parpadee. */
@@ -388,6 +388,7 @@
   /* día que se ve pero todavía no abre: se apaga el contenido, no el aro */
   .day.is-vista > * { opacity: .5; }
   .day.is-vista { align-self: start; }
+  .day.is-vista .who { min-height: 0; }
   .day.is-sel { background: var(--accent-ghost); border-color: var(--accent); }
   /* los días que ya pasaron ocupan menos: no hay nada que hacer en ellos.
      align-self evita que se estiren para igualar la altura de la fila. */
@@ -468,6 +469,15 @@
   @media (max-width: 900px) { .dock-in { padding: 10px 14px; } }
   .dock-stat { font-size: 13px; color: var(--muted); margin-right: auto; }
   .dock-stat b { color: var(--ink); }
+  /* aviso amarillo: hay días escogidos que todavía no se han guardado */
+  .dock-stat.pendiente {
+    color: var(--wait);
+    background: color-mix(in srgb, var(--wait) 13%, transparent);
+    border: 1px solid color-mix(in srgb, var(--wait) 45%, transparent);
+    border-radius: 99px;
+    padding: 5px 13px;
+  }
+  .dock-stat.pendiente b { color: var(--wait); }
   @media (max-width: 620px) {
     .dock-in { gap: 8px; }
     .dock-stat { flex: 1 1 40%; margin: 0; font-size: 12.5px; }
@@ -608,7 +618,7 @@
     <span class="dock-stat" id="dockStat">Toca los días que vas a tomar.</span>
     <button class="btn btn-ghost" id="btnHoyDock">Hoy</button>
     <button class="btn" id="btnLimpiar" hidden>Quitar selección</button>
-    <button class="btn btn-primary" id="btnApuntar" disabled>Apuntarme</button>
+    <button class="btn btn-primary" id="btnApuntar" disabled>Aceptar</button>
   </div>
 </div>
 
@@ -987,7 +997,9 @@
 
     var who = card.querySelector('[data-who-for="' + d + '"]');
     if (!gente.length) {
-      who.innerHTML = '<span class="nadie">' + (pasado ? "Nadie tomó este día" : "Nadie todavía") + "</span>";
+      /* en un día que todavía no abre, «nadie todavía» sobra */
+      who.innerHTML = soloVista(d) ? ""
+        : '<span class="nadie">' + (pasado ? "Nadie tomó este día" : "Nadie todavía") + "</span>";
     } else {
       var visibles = gente.slice(0, CONFIG.MAX_NOMBRES_VISIBLES);
       var resto = gente.length - visibles.length;
@@ -1086,14 +1098,21 @@
 
     var n = numSel();
     var dock = document.getElementById("dockStat");
-    if (n) dock.innerHTML = "<b>" + n + "</b> " + (n === 1 ? "día seleccionado" : "días seleccionados");
-    else if (mios().length) dock.innerHTML = "Estás en <b>" + mios().length + "</b> " +
-                                             (mios().length === 1 ? "día" : "días");
-    else dock.textContent = "Toca los días que vas a tomar.";
+    if (n) {
+      /* mientras haya días escogidos, el aviso amarillo: todavía no se ha
+         guardado nada hasta que se toque Aceptar */
+      dock.innerHTML = "<b>" + n + "</b> " + (n === 1 ? "día escogido" : "días escogidos") +
+                       " · toca <b>Aceptar</b> para guardar";
+      dock.classList.add("pendiente");
+    } else {
+      dock.classList.remove("pendiente");
+      if (mios().length) dock.innerHTML = "Estás en <b>" + mios().length + "</b> " +
+                                          (mios().length === 1 ? "día" : "días");
+      else dock.textContent = "Toca los días que vas a tomar.";
+    }
 
     var btn = document.getElementById("btnApuntar");
     btn.disabled = n === 0;
-    btn.textContent = n ? ("Apuntarme en " + n + (n === 1 ? " día" : " días")) : "Apuntarme";
     document.getElementById("btnLimpiar").hidden = n === 0;
   }
 

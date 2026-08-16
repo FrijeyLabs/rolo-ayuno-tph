@@ -280,8 +280,17 @@ test.describe("Apuntarse", () => {
     await page.click(`${dia(D2)} button.pick`);
     await page.click(`${dia(D3)} button.pick`);
 
-    await expect(page.locator("#dockStat")).toContainText("3 días seleccionados");
-    await expect(page.locator("#btnApuntar")).toHaveText("Apuntarme en 3 días");
+    await expect(page.locator("#dockStat")).toContainText("3 días escogidos");
+    await expect(page.locator("#btnApuntar")).toHaveText("Aceptar");
+
+    /* el aviso amarillo: todavía no se ha guardado nada */
+    const aviso = page.locator("#dockStat.pendiente");
+    await expect(aviso).toBeVisible();
+    await expect(aviso).toContainText("toca Aceptar para guardar");
+    const amarillo = await aviso.evaluate((el) => getComputedStyle(el).color);
+    expect(amarillo).not.toBe(
+      await page.locator(".lede").evaluate((el) => getComputedStyle(el).color)
+    );
 
     /* se puede soltar uno antes de confirmar */
     await page.click(`${dia(D2)} button.pick`);
@@ -309,6 +318,8 @@ test.describe("Apuntarse", () => {
     await expect(page.locator("#tPer")).toHaveText("2");
     await expect(page.locator("#vMios")).toHaveText("2");
     await expect(page.locator(".day.is-sel")).toHaveCount(0);
+    /* guardado: se va el aviso amarillo */
+    await expect(page.locator("#dockStat.pendiente")).toHaveCount(0);
   });
 
   test("varias personas en el mismo día", async ({ page }) => {
@@ -486,6 +497,8 @@ test.describe("Día en solo vista", () => {
     await expect(card).toHaveClass(/is-vista/);
     await expect(card.locator("button.pick")).toHaveCount(0);
     await expect(card).toContainText("Todavía no abre");
+    await expect(card).not.toContainText("Nadie");   // ese día no dice «nadie todavía»
+    await expect(card.locator(".nadie")).toHaveCount(0);
 
     await card.click();
     await expect(page.locator(".day.is-sel")).toHaveCount(0);
