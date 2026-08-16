@@ -1,0 +1,1354 @@
+<!doctype html>
+<html lang="es-DO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rolo de Ayuno y Oración — Tiempo Para Hombres</title>
+<meta name="description" content="Apúntate en uno o varios días de ayuno y oración por Tiempo Para Hombres — Amor a Quisqueya.">
+<meta name="theme-color" content="#0A0E1A" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F4F6FB" media="(prefers-color-scheme: light)">
+<meta property="og:title" content="Rolo de Ayuno y Oración — Tiempo Para Hombres">
+<meta property="og:description" content="Escoge tus días. Sin cuenta, sin contraseña: pones tu nombre y ya.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🙏</text></svg>">
+
+<script>
+  /* El tema escogido se aplica antes de pintar, para que no parpadee. */
+  try {
+    var t = window.localStorage.getItem("tph_ayuno_tema");
+    if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
+  } catch (e) {}
+</script>
+
+<style>
+  /* ---- tokens (mismos del arte: azul eléctrico + morado sobre azul noche) -- */
+  :root {
+    --ground: #F4F6FB;
+    --surface: #FFFFFF;
+    --surface-2: #E9EDF7;
+    --line: #D2D9E9;
+    --ink: #101528;
+    --ink-soft: #333B54;
+    --muted: #5A6480;
+    --accent: #1E52D6;
+    --accent-2: #6D4FC4;
+    --accent-ghost: rgba(30, 82, 214, .10);
+    --tape: #CBD4E7;
+    --ok: #1D8A63;
+    --ok-ghost: rgba(29, 138, 99, .12);
+    --wait: #A06A15;
+    --na: #667090;
+    --neon: #12D95E;
+    --shadow: 0 1px 2px rgba(16,21,40,.05), 0 10px 28px -16px rgba(16,21,40,.30);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ground: #0A0E1A;
+      --surface: #121829;
+      --surface-2: #1A2138;
+      --line: #262F49;
+      --ink: #E9EDF8;
+      --ink-soft: #C2CADD;
+      --muted: #8792AD;
+      --accent: #4C82FF;
+      --accent-2: #A489EE;
+      --accent-ghost: rgba(76, 130, 255, .16);
+      --tape: #2C3550;
+      --ok: #46C295;
+      --ok-ghost: rgba(70, 194, 149, .14);
+      --wait: #E0A63C;
+      --na: #7A8399;
+      --neon: #3DFF8F;
+      --shadow: 0 1px 2px rgba(0,0,0,.4), 0 12px 32px -18px rgba(0,0,0,.8);
+    }
+  }
+  :root[data-theme="dark"] {
+    --ground: #0A0E1A;
+    --surface: #121829;
+    --surface-2: #1A2138;
+    --line: #262F49;
+    --ink: #E9EDF8;
+    --ink-soft: #C2CADD;
+    --muted: #8792AD;
+    --accent: #4C82FF;
+    --accent-2: #A489EE;
+    --accent-ghost: rgba(76, 130, 255, .16);
+    --tape: #2C3550;
+    --ok: #46C295;
+    --ok-ghost: rgba(70, 194, 149, .14);
+    --wait: #E0A63C;
+    --na: #7A8399;
+    --neon: #3DFF8F;
+    --shadow: 0 1px 2px rgba(0,0,0,.4), 0 12px 32px -18px rgba(0,0,0,.8);
+  }
+
+  /* ---- base ------------------------------------------------------------ */
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  .display {
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: -.02em;
+    line-height: .95;
+    text-wrap: balance;
+  }
+  .mono {
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  a { color: var(--accent); }
+
+  :where(button, input, select, textarea):focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .sr {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+  }
+
+  /* ---- shell ----------------------------------------------------------- */
+  .shell {
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr);
+    gap: 40px;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 28px 160px;
+    align-items: start;
+  }
+  @media (max-width: 900px) {
+    .shell { grid-template-columns: minmax(0, 1fr); gap: 22px; padding: 0 16px 170px; }
+  }
+
+  /* ---- masthead -------------------------------------------------------- */
+  .masthead {
+    max-width: 1180px;
+    margin: 0 auto 26px;
+    padding: 38px 28px 22px;
+    border-bottom: 1px solid var(--line);
+  }
+  @media (max-width: 900px) { .masthead { padding: 20px 16px 16px; margin-bottom: 16px; } }
+
+  .eyebrow {
+    font-size: 10.5px;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 600;
+    margin: 0 0 10px;
+  }
+  .masthead h1 { margin: 0; font-size: clamp(30px, 6.6vw, 58px); }
+  .masthead h1 .lo { color: var(--accent-2); }
+  .lede {
+    margin: 10px 0 0;
+    color: var(--ink-soft);
+    font-size: 15.5px;
+  }
+  @media (max-width: 900px) {
+    .eyebrow { margin-bottom: 7px; }
+    .lede { font-size: 14.5px; margin-top: 8px; }
+  }
+
+  /* ---- avisos ---------------------------------------------------------- */
+  .note {
+    max-width: 1180px;
+    margin: 0 auto 18px;
+    padding: 11px 16px;
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--wait);
+    border-radius: 3px;
+    background: var(--surface);
+    color: var(--ink-soft);
+    font-size: 13.5px;
+  }
+  @media (max-width: 900px) {
+    .note { margin: 0 16px 14px; padding: 9px 13px; font-size: 12.5px; }
+  }
+  .larga { display: inline; }
+  @media (max-width: 900px) { .larga { display: none; } }
+  .note[hidden] { display: none; }
+  .note b { color: var(--ink); }
+
+  /* ---- rail ------------------------------------------------------------ */
+  .rail { position: sticky; top: 22px; display: grid; gap: 20px; }
+  @media (max-width: 900px) { .rail { position: static; gap: 16px; } }
+
+  .gauge {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+  }
+  .gauge-top { display: flex; align-items: baseline; gap: 8px; }
+  .gauge-num { font-size: 40px; font-weight: 800; letter-spacing: -.03em; line-height: 1; }
+  .gauge-den { font-size: 15px; color: var(--muted); }
+  .gauge-label {
+    font-size: 11px; letter-spacing: .16em; text-transform: uppercase;
+    color: var(--muted); margin-top: 10px; font-weight: 600;
+  }
+  .bar {
+    height: 5px; background: var(--surface-2); border-radius: 99px;
+    margin-top: 14px; overflow: hidden;
+  }
+  .bar > i {
+    display: block; height: 100%; width: 0%;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    border-radius: 99px; transition: width .35s ease;
+  }
+  .tally {
+    display: flex; gap: 14px; margin-top: 14px;
+    font-size: 12px; color: var(--muted); flex-wrap: wrap;
+  }
+  .tally span { display: inline-flex; align-items: center; gap: 5px; }
+  .dot { width: 7px; height: 7px; border-radius: 99px; display: inline-block; }
+
+  .rail-group { display: grid; gap: 6px; }
+  .rail-head {
+    font-size: 11px; letter-spacing: .16em; text-transform: uppercase;
+    color: var(--muted); font-weight: 600; padding: 0 2px 4px;
+  }
+  .filter {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    width: 100%; text-align: left;
+    background: transparent; border: 1px solid transparent; border-radius: 3px;
+    color: var(--ink-soft); font: inherit; font-size: 14px;
+    padding: 8px 10px; cursor: pointer;
+  }
+  .filter:hover { background: var(--surface-2); }
+  .filter[aria-pressed="true"] {
+    background: var(--accent-ghost);
+    border-color: color-mix(in srgb, var(--accent) 40%, transparent);
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .filter .n { font-size: 12px; color: var(--muted); }
+
+  .rail-actions { display: grid; gap: 8px; }
+
+  /* En escritorio los botones secundarios van sueltos; en celular se
+     esconden detrás de «Más opciones» (ver el bloque de celular abajo). */
+  .mas-btn { display: none; }
+  .mas-box { display: grid; gap: 8px; }
+
+  /* ---- barra compacta en celular -------------------------------------- */
+  @media (max-width: 900px) {
+    .rail {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 11px 13px;
+      box-shadow: var(--shadow);
+    }
+    .gauge {
+      flex: 1 1 100%;
+      display: flex; align-items: center; gap: 10px;
+      background: none; border: 0; box-shadow: none; padding: 0;
+    }
+    .gauge-top { gap: 6px; }
+    .gauge-num { font-size: 21px; }
+    .gauge-den { font-size: 12.5px; white-space: nowrap; }
+    .gauge-label, .gauge .tally { display: none; }
+    .gauge .bar { flex: 1; margin: 0; }
+
+    .rail-group {
+      flex: 1 1 100%;
+      display: flex; gap: 6px;
+      overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+    }
+    .rail-group::-webkit-scrollbar { display: none; }
+    .rail-head { display: none; }
+    .filter {
+      width: auto; flex: 0 0 auto;
+      border: 1px solid var(--line); border-radius: 99px;
+      padding: 6px 13px; font-size: 13px; white-space: nowrap;
+    }
+    #navMeses { display: none; }         /* los meses ya se ven al bajar */
+    #btnHoyRail { display: none; }       /* «Hoy» vive en la barra de abajo */
+
+    .rail-actions { flex: 1 1 100%; gap: 6px; }
+    .mas-btn {
+      display: inline-block; justify-self: start;
+      font: inherit; font-size: 12.5px; color: var(--muted);
+      background: none; border: 0; padding: 2px 0; cursor: pointer;
+    }
+    .mas-btn::after { content: " ▾"; }
+    .mas-btn[aria-expanded="true"]::after { content: " ▴"; }
+    .mas-box { display: none; }
+    .mas-box.on { display: grid; }
+  }
+
+  /* ---- botones --------------------------------------------------------- */
+  .btn {
+    font: inherit; font-size: 14px; font-weight: 600;
+    border-radius: 3px; padding: 10px 16px; cursor: pointer;
+    border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+    transition: background .15s ease, border-color .15s ease, transform .1s ease;
+  }
+  .btn:hover { border-color: var(--accent); }
+  .btn:active { transform: translateY(1px); }
+  .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn-primary:hover { background: color-mix(in srgb, var(--accent) 86%, #000); border-color: var(--accent); }
+  .btn-ghost { background: transparent; }
+  .btn[disabled] { opacity: .45; cursor: not-allowed; transform: none; }
+
+  /* ---- meses ----------------------------------------------------------- */
+  .month { margin-bottom: 40px; scroll-margin-top: 16px; }
+  .month.is-hidden { display: none; }
+  .month-head {
+    display: flex; align-items: baseline; gap: 12px;
+    padding-bottom: 10px; margin-bottom: 16px;
+    border-bottom: 2px solid var(--ink);
+  }
+  .month-head h2 { margin: 0; font-size: 19px; }
+  .month-head .count { font-size: 12px; color: var(--muted); margin-left: auto; }
+
+  /* ---- rejilla de días ------------------------------------------------- */
+  .days {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 198px), 1fr));
+    gap: 12px;
+  }
+  /* en celular caben dos por fila: la mitad de rueda para llegar al final */
+  @media (max-width: 620px) {
+    .days { grid-template-columns: repeat(auto-fill, minmax(min(100%, 152px), 1fr)); gap: 10px; }
+    .day { padding: 12px 12px 13px; gap: 8px; }
+    .d-num { font-size: 26px; }
+    .who .name { font-size: 11.5px; padding: 2px 8px; }
+  }
+
+  /* ---- divisor de semana (la semana abre el domingo) ------------------- */
+  .semana {
+    grid-column: 1 / -1;
+    display: flex; align-items: center; gap: 10px;
+    margin: 8px 0 0;
+    font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase;
+    color: var(--muted); font-weight: 600;
+  }
+  .semana::after {
+    content: ""; flex: 1; height: 1px; background: var(--line);
+  }
+  .semana.is-hidden { display: none; }
+  @media (max-width: 620px) { .semana { font-size: 10px; margin-top: 6px; gap: 8px; } }
+
+  .day {
+    position: relative;
+    display: flex; flex-direction: column; gap: 10px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--wait);
+    border-radius: 3px;
+    padding: 14px 15px 15px;
+    box-shadow: var(--shadow);
+    scroll-margin-top: 84px;
+    transition: border-color .15s ease, background .15s ease, opacity .2s ease;
+  }
+  .day.is-hidden { display: none; }
+  .day.tiene { border-left-color: var(--ok); }
+  /* ---- el día de hoy: línea verde neón entrecortada, girando despacio --- */
+  .day.is-hoy { border-color: color-mix(in srgb, var(--neon) 55%, var(--line)); }
+  .day.is-hoy::after {
+    content: "";
+    position: absolute; inset: 3px;
+    border-radius: 2px;
+    pointer-events: none;
+    background:
+      linear-gradient(90deg, var(--neon) 55%, transparent 0) repeat-x,
+      linear-gradient(90deg, var(--neon) 55%, transparent 0) repeat-x,
+      linear-gradient(0deg,  var(--neon) 55%, transparent 0) repeat-y,
+      linear-gradient(0deg,  var(--neon) 55%, transparent 0) repeat-y;
+    background-size: 14px 1.5px, 14px 1.5px, 1.5px 14px, 1.5px 14px;
+    background-position: 0 0, 0 100%, 0 0, 100% 0;
+    animation: giro 2.6s linear infinite;
+  }
+  /* cada borde corre hacia el siguiente, así la línea da la vuelta entera */
+  @keyframes giro {
+    to {
+      background-position: 14px 0, -14px 100%, 0 -14px, 100% 14px;
+    }
+  }
+
+  /* día que se ve pero todavía no abre: se apaga el contenido, no el aro */
+  .day.is-vista > * { opacity: .5; }
+  .day.is-vista { align-self: start; }
+  .day.is-sel { background: var(--accent-ghost); border-color: var(--accent); }
+  /* los días que ya pasaron ocupan menos: no hay nada que hacer en ellos.
+     align-self evita que se estiren para igualar la altura de la fila. */
+  .day.is-past { opacity: .42; filter: grayscale(.55); padding-bottom: 12px; align-self: start; }
+  .day.is-past .d-foot { display: none; }
+  .day.is-past:hover { opacity: .72; }
+  .day.is-evento { border-left-color: var(--accent-2); }
+
+  .d-top { display: flex; align-items: flex-start; gap: 10px; }
+  .d-dow {
+    font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase;
+    color: var(--muted); font-weight: 700;
+  }
+  .d-num { font-size: 30px; font-weight: 800; letter-spacing: -.03em; line-height: 1; }
+  .d-mon { font-size: 11.5px; color: var(--muted); }
+  .d-badge {
+    margin-left: auto;
+    font-size: 9.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+    border: 1px solid currentColor; border-radius: 2px; padding: 1px 6px; white-space: nowrap;
+  }
+  .d-badge.hoy { color: var(--accent); }
+  .d-badge.evento { color: var(--accent-2); }
+  .d-badge.pasado { color: var(--na); }
+
+  .who { display: flex; flex-wrap: wrap; gap: 4px; min-height: 22px; }
+  .who .name {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 12px; color: var(--ink-soft);
+    background: var(--surface-2); border-radius: 99px; padding: 2px 9px;
+    max-width: 100%;
+  }
+  .who .name.yo {
+    background: var(--ok-ghost);
+    color: var(--ok);
+    font-weight: 600;
+  }
+  .who .name .x {
+    font: inherit; font-size: 13px; line-height: 1;
+    background: none; border: 0; padding: 0 0 1px; margin-left: 1px;
+    color: inherit; opacity: .65; cursor: pointer;
+  }
+  .who .name .x:hover { opacity: 1; }
+  .who .nadie { font-size: 12px; color: var(--wait); font-style: italic; }
+  .who .mas { font-size: 12px; color: var(--muted); }
+
+  .d-foot { display: flex; align-items: center; gap: 8px; margin-top: auto; }
+  .d-count { font-size: 11.5px; color: var(--muted); }
+  .pick {
+    font: inherit; font-size: 13px; font-weight: 600;
+    width: 100%;
+    background: transparent; color: var(--accent);
+    border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+    border-radius: 3px; padding: 7px 10px; cursor: pointer;
+    transition: background .15s ease;
+  }
+  .pick:hover { background: var(--accent-ghost); }
+  .day.is-sel .pick { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .cerrado { font-size: 12px; color: var(--muted); font-style: italic; padding: 7px 0; }
+
+  @keyframes destaque {
+    0%   { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 55%, transparent); }
+    100% { box-shadow: 0 0 0 14px transparent; }
+  }
+  .day.flash { animation: destaque .9s ease 2; }
+
+  /* ---- dock ------------------------------------------------------------ */
+  .dock {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+    background: color-mix(in srgb, var(--surface) 92%, transparent);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid var(--line);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .dock-in {
+    max-width: 1180px; margin: 0 auto; padding: 11px 28px;
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  }
+  @media (max-width: 900px) { .dock-in { padding: 10px 14px; } }
+  .dock-stat { font-size: 13px; color: var(--muted); margin-right: auto; }
+  .dock-stat b { color: var(--ink); }
+  @media (max-width: 620px) {
+    .dock-in { gap: 8px; }
+    .dock-stat { flex: 1 1 40%; margin: 0; font-size: 12.5px; }
+    .dock-in .btn { flex: 0 0 auto; padding: 9px 13px; font-size: 13.5px; }
+    /* la acción principal se lleva su propia fila, del ancho completo */
+    .dock-in .btn-primary { flex: 1 1 100%; order: 9; padding: 13px 16px; font-size: 15px; }
+    /* si no hay nada escogido no ocupa espacio */
+    .dock-in .btn-primary[disabled] { display: none; }
+  }
+
+  /* ---- hoja / formulario ----------------------------------------------- */
+  .sheet {
+    position: fixed; inset: 0; z-index: 40;
+    background: rgba(6, 9, 18, .62);
+    display: none; padding: 24px;
+    overflow-y: auto;
+  }
+  .sheet.on { display: block; }
+  .sheet-box {
+    max-width: 520px; margin: 4vh auto 40px;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 4px;
+    padding: 24px; box-shadow: var(--shadow);
+  }
+  .sheet-box h2 { margin: 0 0 6px; font-size: 22px; }
+  .sheet-box p.sub { margin: 0 0 18px; color: var(--ink-soft); font-size: 14.5px; }
+
+  .field-label {
+    display: block;
+    font-size: 11px; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--muted); font-weight: 600; margin-bottom: 7px;
+  }
+  input[type="text"], input[type="tel"] {
+    width: 100%; font: inherit; font-size: 16px;
+    background: var(--ground); color: var(--ink);
+    border: 1px solid var(--line); border-radius: 2px;
+    padding: 11px 12px;
+  }
+  input::placeholder { color: var(--muted); opacity: .75; }
+  .field { margin-bottom: 15px; }
+  .hint { font-size: 12px; color: var(--muted); margin: 6px 0 0; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 5px; margin: 0 0 4px; }
+  .chip-dia {
+    font-size: 12px; color: var(--ink-soft);
+    background: var(--surface-2); border: 1px solid var(--line); border-radius: 99px;
+    padding: 3px 10px;
+  }
+  .sheet-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 18px; }
+  .err { color: var(--wait); font-size: 13px; margin: 10px 0 0; min-height: 1px; }
+
+  /* ---- toast ----------------------------------------------------------- */
+  .toast {
+    position: fixed; left: 50%; bottom: 84px; transform: translateX(-50%) translateY(10px);
+    z-index: 60;
+    background: var(--ink); color: var(--ground);
+    font-size: 14px; font-weight: 600;
+    padding: 11px 18px; border-radius: 99px;
+    box-shadow: var(--shadow);
+    opacity: 0; pointer-events: none;
+    transition: opacity .25s ease, transform .25s ease;
+    max-width: calc(100vw - 32px); text-align: center;
+  }
+  .toast.on { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  .foot {
+    max-width: 1180px; margin: 0 auto; padding: 0 28px 40px;
+    font-size: 12.5px; color: var(--muted);
+  }
+  @media (max-width: 900px) { .foot { padding: 0 16px 40px; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; animation: none !important; }
+  }
+  @media print { .rail, .dock, .sheet, .toast { display: none !important; } }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <p class="eyebrow">Amor a Quisqueya · Tiempo Para Hombres</p>
+  <h1 class="display">Ayuno y <span class="lo">Oración</span></h1>
+  <p class="lede">Escoge el día y escribe tu nombre.</p>
+</header>
+
+<div class="note" id="aviso" hidden></div>
+
+<div class="shell">
+  <aside class="rail">
+    <div class="gauge">
+      <div class="gauge-top">
+        <span class="gauge-num mono" id="gNum">0</span>
+        <span class="gauge-den mono" id="gDen">/ 0 días cubiertos</span>
+      </div>
+      <div class="gauge-label">Cobertura del rolo</div>
+      <div class="bar"><i id="gBar"></i></div>
+      <div class="tally">
+        <span><i class="dot" style="background:var(--ok)"></i> <span id="tCub">0</span> con gente</span>
+        <span><i class="dot" style="background:var(--wait)"></i> <span id="tVac">0</span> sin nadie</span>
+        <span><i class="dot" style="background:var(--accent-2)"></i> <span id="tPer">0</span> registros</span>
+      </div>
+    </div>
+
+    <div class="rail-group">
+      <div class="rail-head">Vista</div>
+      <button class="filter" data-view="todos" aria-pressed="true"><span>Todos<span class="larga"> los días</span></span> <span class="n" id="vTodos"></span></button>
+      <button class="filter" data-view="vacios" aria-pressed="false"><span>Sin nadie<span class="larga"> todavía</span></span> <span class="n" id="vVac"></span></button>
+      <button class="filter" data-view="mios" aria-pressed="false"><span>Mis días</span> <span class="n" id="vMios"></span></button>
+    </div>
+
+    <div class="rail-group" id="navMeses">
+      <div class="rail-head">Saltar a</div>
+    </div>
+
+    <div class="rail-actions">
+      <button class="btn btn-primary" id="btnHoyRail">Ir al día de hoy</button>
+      <button class="mas-btn" id="btnMas" aria-expanded="false" aria-controls="masBox">Más opciones</button>
+      <div class="mas-box" id="masBox">
+        <button class="btn btn-ghost" id="btnCompartir">Compartir por WhatsApp</button>
+        <button class="btn btn-ghost" id="btnActualizar">Actualizar lista</button>
+        <button class="btn btn-ghost" id="btnTema">Modo Oscuro</button>
+      </div>
+    </div>
+  </aside>
+
+  <main id="board" aria-live="polite"></main>
+</div>
+
+<footer class="foot">
+  <p>
+    Amor a Quisqueya · Inscripción a la conferencia:
+    <a href="tel:+18095746583">809-574-6583</a>
+  </p>
+</footer>
+
+<div class="dock">
+  <div class="dock-in">
+    <span class="dock-stat" id="dockStat">Toca los días que vas a tomar.</span>
+    <button class="btn btn-ghost" id="btnHoyDock">Hoy</button>
+    <button class="btn" id="btnLimpiar" hidden>Quitar selección</button>
+    <button class="btn btn-primary" id="btnApuntar" disabled>Apuntarme</button>
+  </div>
+</div>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="sheet-box">
+    <h2 class="display" id="sheetTitle">Tus datos</h2>
+    <p class="sub">El teléfono es opcional y no se muestra en la página.</p>
+
+    <div class="field">
+      <span class="field-label">Días que vas a tomar</span>
+      <div class="chips" id="chipsDias"></div>
+    </div>
+
+    <div class="field">
+      <label class="field-label" for="fNombre">Tu nombre y apellido</label>
+      <input type="text" id="fNombre" autocomplete="name" enterkeyhint="done" placeholder="Ej. Juan Pérez" maxlength="60">
+    </div>
+
+    <div class="field">
+      <label class="field-label" for="fTel">Teléfono (opcional)</label>
+      <input type="tel" id="fTel" autocomplete="tel" inputmode="tel" placeholder="809-000-0000" maxlength="25">
+    </div>
+
+    <p class="err" id="fErr"></p>
+
+    <div class="sheet-actions">
+      <button class="btn btn-primary" id="btnGuardar">Confirmar</button>
+      <button class="btn btn-ghost" id="btnCerrar">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ==================================================================== *
+   * CONFIGURACIÓN — lo único que hay que tocar
+   * -------------------------------------------------------------------
+   * 1. Crea el proyecto en supabase.com y corre supabase.sql.
+   * 2. Project Settings → API: copia la URL y la clave "anon public".
+   *    Esa clave es pública a propósito: la seguridad está en las
+   *    políticas (RLS) del archivo supabase.sql.
+   * 3. Si cambias INICIO o FIN, cambia también el CHECK de la tabla
+   *    en supabase.sql (constraint dia_en_rango).
+   * ==================================================================== */
+  var CONFIG = {
+    SUPABASE_URL: "https://tpprqxmajvlljcpzmbob.supabase.co",
+    SUPABASE_ANON_KEY: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRwcHJxeG1hanZsbGpjcHptYm9iIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODY4NDgwOTIsImV4cCI6MjEwMjQyNDA5Mn0.lQf4EmJ4jsGmGq2ghMt48HLQ4YUAMiYjvVFjOedtrQs",
+
+    INICIO: "2026-08-16",   /* ver SOLO_VISTA — el rolo de verdad abre el 17 */
+    FIN:    "2026-09-05",   /* último día — el día de la conferencia */
+    EVENTO: "2026-09-05",
+
+    /* Días que se ven pero NO se pueden tomar, y que no cuentan en los
+       totales. Ahora mismo está el 16 de agosto nada más para poder ver
+       la animación del día de hoy antes de que arranque el rolo.
+       Para dejarlo limpio: SOLO_VISTA: [] e INICIO: "2026-08-17". */
+    SOLO_VISTA: ["2026-08-16"],
+
+    MAX_NOMBRES_VISIBLES: 6 /* en cada tarjeta; el resto se resume */
+  };
+
+  /* ---------------- utilidades de fecha ----------------------------- */
+  var DOW = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"];
+  var MESES = ["enero","febrero","marzo","abril","mayo","junio",
+               "julio","agosto","septiembre","octubre","noviembre","diciembre"];
+
+  function p2(n) { return (n < 10 ? "0" : "") + n; }
+
+  function ymd(d) { return d.getFullYear() + "-" + p2(d.getMonth() + 1) + "-" + p2(d.getDate()); }
+
+  function parseYMD(s) {
+    var a = String(s).slice(0, 10).split("-");
+    return new Date(Number(a[0]), Number(a[1]) - 1, Number(a[2]));
+  }
+
+  function hoyYMD() { return ymd(new Date()); }
+
+  function textoDia(s) {
+    var d = parseYMD(s);
+    return DOW[d.getDay()] + " " + d.getDate() + " de " + MESES[d.getMonth()];
+  }
+
+  /* La semana empieza el domingo: la clave de una semana es el domingo
+     que la abre. Se le pega el mes para que una semana partida entre
+     agosto y septiembre lleve su propio divisor en cada lado. */
+  function claveSemana(s) {
+    var f = parseYMD(s);
+    var dom = new Date(f.getFullYear(), f.getMonth(), f.getDate() - f.getDay());
+    return ymd(dom) + "|" + s.slice(0, 7);
+  }
+
+  function textoSemana(clave) {
+    var d = parseYMD(clave.split("|")[0]);
+    return "Semana del " + d.getDate() + " de " + MESES[d.getMonth()];
+  }
+
+  /* ---------------- días del rolo ----------------------------------- */
+  var DIAS = (function () {
+    var out = [], cur = parseYMD(CONFIG.INICIO), fin = parseYMD(CONFIG.FIN), guard = 0;
+    while (cur <= fin && guard++ < 400) {
+      out.push(ymd(cur));
+      cur = new Date(cur.getFullYear(), cur.getMonth(), cur.getDate() + 1);
+    }
+    return out;
+  })();
+
+  /* ---------------- almacenamiento local ---------------------------- */
+  var LS_TOKEN  = "tph_ayuno_token";
+  var LS_MIOS   = "tph_ayuno_mios";
+  var LS_NOMBRE = "tph_ayuno_nombre";
+  var LS_TEL    = "tph_ayuno_tel";
+  var LS_LOCAL  = "tph_ayuno_local";
+  var LS_TEMA   = "tph_ayuno_tema";
+
+  var hasLS = (function () {
+    try { window.localStorage.setItem("__t", "1"); window.localStorage.removeItem("__t"); return true; }
+    catch (e) { return false; }
+  })();
+  var mem = {};
+
+  function lsGet(k) {
+    if (!hasLS) return mem[k] || null;
+    try { return window.localStorage.getItem(k); } catch (e) { return null; }
+  }
+  function lsSet(k, v) {
+    mem[k] = v;
+    if (!hasLS) return;
+    try { window.localStorage.setItem(k, v); } catch (e) {}
+  }
+
+  function uuid() {
+    if (window.crypto && window.crypto.randomUUID) return window.crypto.randomUUID();
+    var t = "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx";
+    return t.replace(/[xy]/g, function (c) {
+      var r = Math.random() * 16 | 0;
+      return (c === "x" ? r : ((r & 0x3) | 0x8)).toString(16);
+    });
+  }
+
+  var TOKEN = (function () {
+    var t = lsGet(LS_TOKEN);
+    if (!t || t.length < 8) { t = uuid().replace(/-/g, ""); lsSet(LS_TOKEN, t); }
+    return t;
+  })();
+
+  function mios() {
+    try { return JSON.parse(lsGet(LS_MIOS) || "[]"); } catch (e) { return []; }
+  }
+  function miosSet(a) { lsSet(LS_MIOS, JSON.stringify(a)); }
+  function miosAdd(rows) {
+    var a = mios();
+    rows.forEach(function (r) { a.push({ id: r.id, dia: r.dia, nombre: r.nombre }); });
+    miosSet(a);
+  }
+  function miosQuitar(id) {
+    miosSet(mios().filter(function (r) { return r.id !== id; }));
+  }
+  function esMio(id) {
+    return mios().some(function (r) { return r.id === id; });
+  }
+
+  /* ==================================================================== *
+   * Capa de datos. Con Supabase configurado usa su API REST; si no,
+   * guarda en este navegador para que la página se pueda probar igual.
+   * ==================================================================== */
+  var ONLINE = !!(CONFIG.SUPABASE_URL && CONFIG.SUPABASE_ANON_KEY);
+
+  function api(path, opts) {
+    opts = opts || {};
+    var h = {
+      "apikey": CONFIG.SUPABASE_ANON_KEY,
+      "Authorization": "Bearer " + CONFIG.SUPABASE_ANON_KEY,
+      "Content-Type": "application/json"
+    };
+    if (opts.prefer) h["Prefer"] = opts.prefer;
+    return fetch(CONFIG.SUPABASE_URL.replace(/\/+$/, "") + path, {
+      method: opts.method || "GET",
+      headers: h,
+      body: opts.body ? JSON.stringify(opts.body) : undefined
+    }).then(function (r) {
+      if (!r.ok) {
+        return r.text().then(function (t) { throw new Error(t || ("HTTP " + r.status)); });
+      }
+      return r.status === 204 ? null : r.json().catch(function () { return null; });
+    });
+  }
+
+  var DB = {
+    listar: function () {
+      if (!ONLINE) {
+        var a = [];
+        try { a = JSON.parse(lsGet(LS_LOCAL) || "[]"); } catch (e) {}
+        return Promise.resolve(a);
+      }
+      return api("/rest/v1/ayuno_publico?select=id,dia,nombre&order=dia.asc,creado_en.asc");
+    },
+    agregar: function (rows) {
+      if (!ONLINE) {
+        var a = [];
+        try { a = JSON.parse(lsGet(LS_LOCAL) || "[]"); } catch (e) {}
+        rows.forEach(function (r) { a.push({ id: r.id, dia: r.dia, nombre: r.nombre }); });
+        lsSet(LS_LOCAL, JSON.stringify(a));
+        return Promise.resolve(true);
+      }
+      /* Solo return=minimal. Nada de resolution=ignore-duplicates: eso
+         convierte el insert en upsert y PostgREST le pide permiso de
+         lectura sobre la tabla, que anon no tiene a propósito (401).
+         Los repetidos ya se filtran antes, y si se cuela uno la base
+         responde 23505 y lo explicamos en el formulario. */
+      return api("/rest/v1/ayuno_registros", {
+        method: "POST",
+        body: rows,
+        prefer: "return=minimal"
+      });
+    },
+    quitar: function (id) {
+      if (!ONLINE) {
+        var a = [];
+        try { a = JSON.parse(lsGet(LS_LOCAL) || "[]"); } catch (e) {}
+        lsSet(LS_LOCAL, JSON.stringify(a.filter(function (r) { return r.id !== id; })));
+        return Promise.resolve(true);
+      }
+      return api("/rest/v1/rpc/cancelar_registro", {
+        method: "POST",
+        body: { p_id: id, p_token: TOKEN }
+      });
+    }
+  };
+
+  /* ---------------- estado ------------------------------------------ */
+  var porDia = {};          /* "2026-08-20": [ {id, nombre}, ... ] */
+  var sel = {};             /* días seleccionados */
+  var vista = "todos";
+  var HOY = hoyYMD();
+
+  DIAS.forEach(function (d) { porDia[d] = []; });
+
+  var VISTA_SOLO = {};
+  (CONFIG.SOLO_VISTA || []).forEach(function (d) { VISTA_SOLO[d] = true; });
+
+  function esPasado(d) { return d < HOY; }
+  function soloVista(d) { return !!VISTA_SOLO[d]; }
+  /* un día bloqueado se ve, pero no se puede tomar */
+  function bloqueado(d) { return esPasado(d) || soloVista(d); }
+  function numSel() { return Object.keys(sel).length; }
+
+  /* ---------------- avisos ------------------------------------------ */
+  var aviso = document.getElementById("aviso");
+  function decirAviso(html) {
+    if (!html) { aviso.hidden = true; aviso.innerHTML = ""; return; }
+    aviso.innerHTML = html;
+    aviso.hidden = false;
+  }
+
+  if (!ONLINE) {
+    decirAviso("<b>Modo de prueba.</b> Falta conectar la base de datos, " +
+               "así que lo que apuntes solo se guarda en este dispositivo.");
+  }
+
+  /* ---------------- toast ------------------------------------------- */
+  var toastEl = document.getElementById("toast");
+  var toastT = null;
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("on");
+    if (toastT) window.clearTimeout(toastT);
+    toastT = window.setTimeout(function () { toastEl.classList.remove("on"); }, 3200);
+  }
+
+  /* ---------------- construcción del tablero ------------------------ */
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  var board = document.getElementById("board");
+  var navMeses = document.getElementById("navMeses");
+
+  function claveMes(d) { return d.slice(0, 7); }
+
+  function construir() {
+    var html = "", navHtml = '<div class="rail-head">Saltar a</div>';
+    var mesActual = "", semanaActual = "";
+
+    DIAS.forEach(function (d, i) {
+      var fecha = parseYMD(d);
+      var mk = claveMes(d);
+      var sk = claveSemana(d);
+      var abreMes = false;
+
+      if (mk !== mesActual) {
+        if (mesActual) html += "</div></section>";
+        mesActual = mk;
+        abreMes = true;
+        var titulo = MESES[fecha.getMonth()] + " " + fecha.getFullYear();
+        html += '<section class="month" id="m-' + mk + '">' +
+                  '<div class="month-head">' +
+                    '<h2 class="display">' + titulo + '</h2>' +
+                    '<span class="count" data-count-for="' + mk + '"></span>' +
+                  '</div>' +
+                  '<div class="days">';
+        navHtml += '<button class="filter" data-goto="m-' + mk + '">' +
+                     titulo.charAt(0).toUpperCase() + titulo.slice(1) +
+                     ' <span class="n" data-libres-for="' + mk + '"></span></button>';
+      }
+
+      /* divisor entre semanas — no hace falta pegado al título del mes */
+      if (sk !== semanaActual) {
+        if (!abreMes) {
+          html += '<div class="semana" data-semana-for="' + sk + '">' +
+                    "<span>" + textoSemana(sk) + "</span></div>";
+        }
+        semanaActual = sk;
+      }
+
+      html += '<article class="day" id="d-' + d + '" data-dia="' + d + '" data-semana="' + sk + '">' +
+                '<div class="d-top">' +
+                  '<div>' +
+                    '<div class="d-dow">' + DOW[fecha.getDay()] + '</div>' +
+                    '<div class="d-num mono">' + fecha.getDate() + '</div>' +
+                    '<div class="d-mon">' + MESES[fecha.getMonth()] + '</div>' +
+                  '</div>' +
+                  '<span class="d-badge" data-badge-for="' + d + '" hidden></span>' +
+                '</div>' +
+                '<div class="who" data-who-for="' + d + '"></div>' +
+                '<div class="d-foot" data-foot-for="' + d + '"></div>' +
+              '</article>';
+
+      if (i === DIAS.length - 1) html += "</div></section>";
+    });
+
+    board.innerHTML = html;
+    navMeses.innerHTML = navHtml;
+
+    navMeses.querySelectorAll("button[data-goto]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var el = document.getElementById(b.getAttribute("data-goto"));
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+
+    board.addEventListener("click", function (e) {
+      var x = e.target.closest("button.x");
+      if (x) { cancelar(x.getAttribute("data-id")); return; }
+      var pick = e.target.closest("button.pick");
+      if (pick) { alternar(pick.getAttribute("data-dia")); }
+    });
+  }
+
+  /* ---------------- pintado ----------------------------------------- */
+  function pintarDia(d) {
+    var card = document.getElementById("d-" + d);
+    if (!card) return;
+
+    var gente = porDia[d] || [];
+    var pasado = esPasado(d);
+    var hoy = (d === HOY);
+
+    card.classList.toggle("tiene", gente.length > 0);
+    card.classList.toggle("is-past", pasado);
+    card.classList.toggle("is-vista", soloVista(d));
+    card.classList.toggle("is-hoy", hoy);
+    card.classList.toggle("is-sel", !!sel[d]);
+    card.classList.toggle("is-evento", d === CONFIG.EVENTO);
+
+    var badge = card.querySelector('[data-badge-for="' + d + '"]');
+    if (d === CONFIG.EVENTO) { badge.hidden = false; badge.className = "d-badge evento"; badge.textContent = "Conferencia"; }
+    else if (hoy)            { badge.hidden = false; badge.className = "d-badge hoy"; badge.textContent = "Hoy"; }
+    else if (pasado)         { badge.hidden = false; badge.className = "d-badge pasado"; badge.textContent = "Pasó"; }
+    else                     { badge.hidden = true; badge.textContent = ""; }
+
+    var who = card.querySelector('[data-who-for="' + d + '"]');
+    if (!gente.length) {
+      who.innerHTML = '<span class="nadie">' + (pasado ? "Nadie tomó este día" : "Nadie todavía") + "</span>";
+    } else {
+      var visibles = gente.slice(0, CONFIG.MAX_NOMBRES_VISIBLES);
+      var resto = gente.length - visibles.length;
+      var h = visibles.map(function (g) {
+        var mio = esMio(g.id);
+        var quitar = (mio && !pasado)
+          ? '<button class="x" data-id="' + esc(g.id) + '" title="Quitar mi registro" aria-label="Quitar mi registro del ' + esc(textoDia(d)) + '">×</button>'
+          : "";
+        return '<span class="name' + (mio ? " yo" : "") + '">' + esc(g.nombre) + quitar + "</span>";
+      }).join("");
+      if (resto > 0) h += '<span class="mas">+' + resto + " más</span>";
+      who.innerHTML = h;
+    }
+
+    var foot = card.querySelector('[data-foot-for="' + d + '"]');
+    if (soloVista(d)) {
+      foot.innerHTML = '<span class="cerrado">Todavía no abre</span>';
+    } else if (pasado) {
+      /* sin botón: la etiqueta «Pasó» y el gris ya dicen que está cerrado */
+      foot.innerHTML = "";
+    } else {
+      var yaEstoy = mios().some(function (r) { return r.dia === d; });
+      var etiqueta = sel[d] ? "Quitar" : (yaEstoy ? "Apuntarme otra vez" : "Me apunto");
+      foot.innerHTML = '<button class="pick" data-dia="' + d + '" aria-pressed="' + (sel[d] ? "true" : "false") + '">' +
+                       etiqueta + "</button>";
+    }
+  }
+
+  function pintarTodo() {
+    DIAS.forEach(pintarDia);
+    aplicarVista();
+    refrescarNumeros();
+  }
+
+  /* ---------------- vistas y conteos -------------------------------- */
+  function visible(d) {
+    if (vista === "vacios") return !(porDia[d] || []).length && !bloqueado(d);
+    if (vista === "mios") return mios().some(function (r) { return r.dia === d; });
+    return true;
+  }
+
+  function aplicarVista() {
+    var porMes = {}, porSemana = {};
+    DIAS.forEach(function (d) {
+      var v = visible(d);
+      var card = document.getElementById("d-" + d);
+      if (card) card.classList.toggle("is-hidden", !v);
+      var mk = claveMes(d), sk = claveSemana(d);
+      porMes[mk] = (porMes[mk] || 0) + (v ? 1 : 0);
+      porSemana[sk] = (porSemana[sk] || 0) + (v ? 1 : 0);
+    });
+    Object.keys(porMes).forEach(function (mk) {
+      var sec = document.getElementById("m-" + mk);
+      if (sec) sec.classList.toggle("is-hidden", porMes[mk] === 0);
+    });
+    /* un divisor sin días debajo sobra */
+    Object.keys(porSemana).forEach(function (sk) {
+      var div = document.querySelector('[data-semana-for="' + sk + '"]');
+      if (div) div.classList.toggle("is-hidden", porSemana[sk] === 0);
+    });
+  }
+
+  function refrescarNumeros() {
+    var cubiertos = 0, vacios = 0, registros = 0, futurosVacios = 0;
+    var mesCub = {}, mesTot = {}, mesLibres = {};
+
+    DIAS.forEach(function (d) {
+      if (soloVista(d)) return;            /* no es parte del rolo: no cuenta */
+      var n = (porDia[d] || []).length;
+      var mk = claveMes(d);
+      mesTot[mk] = (mesTot[mk] || 0) + 1;
+      mesCub[mk] = (mesCub[mk] || 0) + (n ? 1 : 0);
+      mesLibres[mk] = (mesLibres[mk] || 0) + (!n && !bloqueado(d) ? 1 : 0);
+      registros += n;
+      if (n) cubiertos++; else { vacios++; if (!bloqueado(d)) futurosVacios++; }
+    });
+
+    var total = DIAS.filter(function (d) { return !soloVista(d); }).length;
+    document.getElementById("gNum").textContent = String(cubiertos);
+    document.getElementById("gDen").textContent = "/ " + total + " días cubiertos";
+    document.getElementById("gBar").style.width = (total ? (cubiertos / total) * 100 : 0) + "%";
+    document.getElementById("tCub").textContent = String(cubiertos);
+    document.getElementById("tVac").textContent = String(vacios);
+    document.getElementById("tPer").textContent = String(registros);
+
+    document.getElementById("vTodos").textContent = String(total);
+    document.getElementById("vVac").textContent = String(futurosVacios);
+    document.getElementById("vMios").textContent = String(mios().length);
+
+    Object.keys(mesTot).forEach(function (mk) {
+      var c = document.querySelector('[data-count-for="' + mk + '"]');
+      if (c) c.textContent = mesCub[mk] + " de " + mesTot[mk] + " días cubiertos";
+      var l = document.querySelector('[data-libres-for="' + mk + '"]');
+      if (l) l.textContent = mesLibres[mk] ? mesLibres[mk] + " libres" : "✓";
+    });
+
+    var n = numSel();
+    var dock = document.getElementById("dockStat");
+    if (n) dock.innerHTML = "<b>" + n + "</b> " + (n === 1 ? "día seleccionado" : "días seleccionados");
+    else if (mios().length) dock.innerHTML = "Estás en <b>" + mios().length + "</b> " +
+                                             (mios().length === 1 ? "día" : "días");
+    else dock.textContent = "Toca los días que vas a tomar.";
+
+    var btn = document.getElementById("btnApuntar");
+    btn.disabled = n === 0;
+    btn.textContent = n ? ("Apuntarme en " + n + (n === 1 ? " día" : " días")) : "Apuntarme";
+    document.getElementById("btnLimpiar").hidden = n === 0;
+  }
+
+  /* ---------------- selección --------------------------------------- */
+  function alternar(d) {
+    if (bloqueado(d)) return;
+    if (sel[d]) delete sel[d]; else sel[d] = true;
+    pintarDia(d);
+    refrescarNumeros();
+  }
+
+  function limpiarSel() {
+    var keys = Object.keys(sel);
+    sel = {};
+    keys.forEach(pintarDia);
+    refrescarNumeros();
+  }
+
+  /* ---------------- carga de datos ---------------------------------- */
+  /* Las lecturas se hacen en fila india. Si alguien toca «Actualizar»
+     mientras hay una en camino, la suya espera su turno en vez de
+     perderse — y la última en terminar es siempre la más reciente. */
+  var cola = Promise.resolve();
+  function cargar(silencioso) {
+    cola = cola.then(function () { return leer(silencioso); },
+                     function () { return leer(silencioso); });
+    return cola;
+  }
+
+  function leer(silencioso) {
+    return DB.listar().then(function (rows) {
+      DIAS.forEach(function (d) { porDia[d] = []; });
+      (rows || []).forEach(function (r) {
+        var d = String(r.dia).slice(0, 10);
+        if (!porDia[d]) return;
+        porDia[d].push({ id: r.id, nombre: r.nombre });
+      });
+      if (ONLINE) decirAviso("");
+      pintarTodo();
+    }).catch(function (e) {
+      if (!silencioso) {
+        decirAviso("<b>No se pudo leer la lista.</b> Revisa la conexión o la configuración de Supabase. " +
+                   "<span class='mono'>" + esc(String(e.message || e).slice(0, 160)) + "</span>");
+      }
+    });
+  }
+
+  /* ---------------- registro ---------------------------------------- */
+  var sheet = document.getElementById("sheet");
+  var fNombre = document.getElementById("fNombre");
+  var fTel = document.getElementById("fTel");
+  var fErr = document.getElementById("fErr");
+
+  function abrirHoja() {
+    var dias = Object.keys(sel).sort();
+    if (!dias.length) return;
+    document.getElementById("chipsDias").innerHTML = dias.map(function (d) {
+      return '<span class="chip-dia">' + esc(textoDia(d)) + "</span>";
+    }).join("");
+    fNombre.value = lsGet(LS_NOMBRE) || "";
+    fTel.value = lsGet(LS_TEL) || "";
+    fErr.textContent = "";
+    sheet.classList.add("on");
+    window.setTimeout(function () { fNombre.focus(); }, 40);
+  }
+
+  function cerrarHoja() { sheet.classList.remove("on"); }
+
+  function guardar() {
+    var nombre = (fNombre.value || "").replace(/\s+/g, " ").trim();
+    var tel = (fTel.value || "").trim();
+
+    if (nombre.length < 2) { fErr.textContent = "Escribe tu nombre para poder apuntarte."; fNombre.focus(); return; }
+    if (nombre.length > 60) { fErr.textContent = "El nombre es demasiado largo."; return; }
+
+    var dias = Object.keys(sel).sort().filter(function (d) { return !bloqueado(d); });
+    if (!dias.length) { fErr.textContent = "No hay días válidos seleccionados."; return; }
+
+    /* si ya aparece ese nombre en el día, no lo repetimos */
+    var repetidos = 0;
+    var nuevos = dias.filter(function (d) {
+      var ya = (porDia[d] || []).some(function (g) {
+        return g.nombre.toLowerCase().trim() === nombre.toLowerCase();
+      });
+      if (ya) repetidos++;
+      return !ya;
+    });
+
+    if (!nuevos.length) {
+      fErr.textContent = "Ya estás apuntado en " + (dias.length === 1 ? "ese día" : "esos días") + ".";
+      return;
+    }
+
+    var rows = nuevos.map(function (d) {
+      return { id: uuid(), dia: d, nombre: nombre, telefono: tel || null, token: TOKEN };
+    });
+
+    var btn = document.getElementById("btnGuardar");
+    btn.disabled = true;
+    btn.textContent = "Guardando…";
+
+    DB.agregar(rows).then(function () {
+      miosAdd(rows);
+      lsSet(LS_NOMBRE, nombre);
+      if (tel) lsSet(LS_TEL, tel);
+      limpiarSel();
+      cerrarHoja();
+      var n = rows.length;
+      toast("¡Listo! Quedaste apuntado en " + n + (n === 1 ? " día" : " días") +
+            (repetidos ? " (" + repetidos + " ya lo tenías)" : "") + ".");
+      return cargar(true);
+    }).catch(function (e) {
+      var msg = String(e.message || e);
+      if (/duplicate key|ayuno_unico/i.test(msg)) {
+        fErr.textContent = "Ese nombre ya está apuntado en uno de esos días. " +
+                           "Si son dos personas distintas, añade el apellido.";
+      } else if (/dia_en_rango/i.test(msg)) {
+        fErr.textContent = "Ese día está fuera del rolo.";
+      } else {
+        fErr.textContent = "No se pudo guardar: " + msg.slice(0, 140);
+      }
+    }).then(function () {
+      btn.disabled = false;
+      btn.textContent = "Confirmar";
+    });
+  }
+
+  function cancelar(id) {
+    if (!window.confirm("¿Quitar tu registro de este día?")) return;
+    DB.quitar(id).then(function () {
+      miosQuitar(id);
+      toast("Registro quitado.");
+      return cargar(true);
+    }).catch(function (e) {
+      toast("No se pudo quitar: " + String(e.message || e).slice(0, 80));
+    });
+  }
+
+  /* ---------------- ir a hoy ---------------------------------------- */
+  function irAHoy() {
+    if (vista !== "todos") ponerVista("todos");
+    var el = document.getElementById("d-" + HOY);
+    if (!el) {
+      var futuro = DIAS.filter(function (d) { return d >= HOY; })[0];
+      el = futuro ? document.getElementById("d-" + futuro) : null;
+      if (!el) { toast("El rolo ya terminó."); return; }
+      toast("Hoy está fuera del rolo — te llevo al próximo día.");
+    }
+    el.scrollIntoView({ behavior: "smooth", block: "center" });
+    el.classList.remove("flash");
+    void el.offsetWidth;
+    el.classList.add("flash");
+  }
+
+  /* ---------------- controles --------------------------------------- */
+  function ponerVista(v) {
+    vista = v;
+    document.querySelectorAll("button[data-view]").forEach(function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-view") === v ? "true" : "false");
+    });
+    aplicarVista();
+  }
+
+  document.querySelectorAll("button[data-view]").forEach(function (b) {
+    b.addEventListener("click", function () { ponerVista(b.getAttribute("data-view")); });
+  });
+
+  document.getElementById("btnApuntar").addEventListener("click", abrirHoja);
+  document.getElementById("btnLimpiar").addEventListener("click", limpiarSel);
+  document.getElementById("btnGuardar").addEventListener("click", guardar);
+  document.getElementById("btnCerrar").addEventListener("click", cerrarHoja);
+  document.getElementById("btnHoyRail").addEventListener("click", irAHoy);
+  document.getElementById("btnHoyDock").addEventListener("click", irAHoy);
+
+  document.getElementById("btnMas").addEventListener("click", function () {
+    var caja = document.getElementById("masBox");
+    var abierto = caja.classList.toggle("on");
+    this.setAttribute("aria-expanded", abierto ? "true" : "false");
+  });
+
+  document.getElementById("btnActualizar").addEventListener("click", function () {
+    cargar().then(function () { toast("Lista actualizada."); });
+  });
+
+  document.getElementById("btnCompartir").addEventListener("click", function () {
+    var texto = "Rolo de ayuno y oración por Tiempo Para Hombres — escoge tu día aquí: " + window.location.href;
+    if (navigator.share) {
+      navigator.share({ title: "Rolo de Ayuno y Oración", text: texto }).catch(function () {});
+    } else {
+      window.open("https://wa.me/?text=" + encodeURIComponent(texto), "_blank", "noopener");
+    }
+  });
+
+  /* ---------------- tema -------------------------------------------- */
+  function temaEfectivo() {
+    var t = document.documentElement.getAttribute("data-theme");
+    if (t === "dark" || t === "light") return t;
+    return (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches)
+      ? "dark" : "light";
+  }
+
+  /* el botón dice a qué modo te lleva, no en cuál estás */
+  function pintarTema() {
+    document.getElementById("btnTema").textContent =
+      temaEfectivo() === "dark" ? "Modo Claro" : "Modo Oscuro";
+  }
+
+  document.getElementById("btnTema").addEventListener("click", function () {
+    var nuevo = temaEfectivo() === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", nuevo);
+    lsSet(LS_TEMA, nuevo);
+    pintarTema();
+  });
+
+  if (window.matchMedia) {
+    var mqOscuro = window.matchMedia("(prefers-color-scheme: dark)");
+    if (mqOscuro.addEventListener) mqOscuro.addEventListener("change", pintarTema);
+  }
+  pintarTema();
+
+  sheet.addEventListener("click", function (e) { if (e.target === sheet) cerrarHoja(); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") cerrarHoja();
+  });
+  fNombre.addEventListener("keydown", function (e) { if (e.key === "Enter") guardar(); });
+  fTel.addEventListener("keydown", function (e) { if (e.key === "Enter") guardar(); });
+
+  /* refresco al volver a la pestaña y cada 90 s */
+  document.addEventListener("visibilitychange", function () {
+    if (!document.hidden) {
+      var h = hoyYMD();
+      if (h !== HOY) { HOY = h; pintarTodo(); }
+      cargar(true);
+    }
+  });
+  window.setInterval(function () { if (!document.hidden) cargar(true); }, 90000);
+
+  construir();
+  pintarTodo();
+  cargar();
+
+  /* Si el rolo ya empezó, la página abre en el día de hoy: lo de atrás está
+     cerrado y solo estorba. Subiendo un dedo se ve igual. Sin animación,
+     para que no parezca que la página se movió sola. */
+  (function () {
+    if (DIAS[0] === HOY) return;                       /* no hay nada atrás */
+    var el = document.getElementById("d-" + HOY);
+    if (!el) return;                                   /* hoy quedó fuera del rolo */
+    var raiz = document.documentElement;
+    var antes = raiz.style.scrollBehavior;
+    raiz.style.scrollBehavior = "auto";
+    window.scrollTo(0, Math.max(0, el.getBoundingClientRect().top + window.pageYOffset - 84));
+    raiz.style.scrollBehavior = antes;
+  })();
+})();
+</script>
+</body>
+</html>

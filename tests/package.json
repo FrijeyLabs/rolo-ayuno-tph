@@ -1,0 +1,14 @@
+{
+  "name": "rolo-ayuno-tests",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Pruebas de navegador (Playwright) para el rolo de ayuno y oración.",
+  "scripts": {
+    "test": "playwright test",
+    "test:ver": "playwright test --headed",
+    "reporte": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.62.1"
+  }
+}

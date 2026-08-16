@@ -1,0 +1,7 @@
+# basura de macOS
+.DS_Store
+
+# dependencias de las pruebas: se instalan con `npm install`, no se suben
+node_modules/
+tests/resultados/
+tests/playwright-report/
