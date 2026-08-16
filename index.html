@@ -8,8 +8,13 @@
 <meta name="theme-color" content="#0A0E1A" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#F4F6FB" media="(prefers-color-scheme: light)">
 <meta property="og:title" content="Rolo de Ayuno y Oración — Tiempo Para Hombres">
-<meta property="og:description" content="Escoge tus días. Sin cuenta, sin contraseña: pones tu nombre y ya.">
+<meta property="og:description" content="Escoge el día y escribe tu nombre. Sin cuenta ni contraseña.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://frijeylabs.github.io/rolo-ayuno-tph/">
+<meta property="og:image" content="https://frijeylabs.github.io/rolo-ayuno-tph/arte.jpg">
+<meta property="og:image:width" content="970">
+<meta property="og:image:height" content="1280">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧎‍♂️</text></svg>">
 
 <script>
@@ -129,11 +134,11 @@
     gap: 40px;
     max-width: 1180px;
     margin: 0 auto;
-    padding: 0 28px 160px;
+    padding: 0 28px 40px;
     align-items: start;
   }
   @media (max-width: 900px) {
-    .shell { grid-template-columns: minmax(0, 1fr); gap: 22px; padding: 0 16px 170px; }
+    .shell { grid-template-columns: minmax(0, 1fr); gap: 22px; padding: 0 16px 28px; }
   }
 
   /* ---- masthead -------------------------------------------------------- */
@@ -542,11 +547,39 @@
   }
   .toast.on { opacity: 1; transform: translateX(-50%) translateY(0); }
 
+  /* ---- pie: llamada a WhatsApp + el arte ------------------------------- */
+  /* el hueco de abajo tiene que dejar libre la barra fija, que en celular
+     puede ocupar dos filas */
   .foot {
-    max-width: 1180px; margin: 0 auto; padding: 0 28px 40px;
-    font-size: 12.5px; color: var(--muted);
+    max-width: 1180px; margin: 0 auto; padding: 10px 28px 120px;
+    text-align: center;
   }
-  @media (max-width: 900px) { .foot { padding: 0 16px 40px; } }
+  @media (max-width: 900px) { .foot { padding: 4px 16px 165px; } }
+
+  .foot-lede {
+    margin: 0 0 14px;
+    font-size: 16px; font-weight: 650; color: var(--ink);
+  }
+  .wa {
+    display: inline-flex; align-items: center; gap: 9px;
+    background: #25D366; color: #062E22;
+    text-decoration: none;
+    font-size: 15px; font-weight: 700;
+    padding: 12px 22px; border-radius: 99px;
+    border: 1px solid color-mix(in srgb, #25D366 65%, #000);
+    transition: background .15s ease, transform .1s ease;
+  }
+  .wa:hover { background: color-mix(in srgb, #25D366 88%, #fff); }
+  .wa:active { transform: translateY(1px); }
+  .wa:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+  .arte {
+    display: block; width: 100%; max-width: 400px; height: auto;
+    margin: 28px auto 18px;
+    border: 1px solid var(--line); border-radius: 6px;
+    box-shadow: var(--shadow);
+  }
+  .foot-fine { margin: 0; font-size: 12.5px; color: var(--muted); }
 
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -607,9 +640,22 @@
 </div>
 
 <footer class="foot">
-  <p>
-    Amor a Quisqueya · Inscripción a la conferencia:
-    <a href="tel:+18095746583">809-574-6583</a>
+  <p class="foot-lede">¿Todavía no tienes tu cupo para la conferencia?</p>
+
+  <a class="wa" id="btnWhatsApp" target="_blank" rel="noopener"
+     href="https://wa.me/18095746583?text=Hola%2C%20quiero%20informaci%C3%B3n%20para%20apartar%20mi%20cupo%20en%20Tiempo%20Para%20Hombres%20(s%C3%A1bado%205%20de%20septiembre).">
+    <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true" focusable="false">
+      <path d="M12.04 2A9.9 9.9 0 0 0 2.15 11.9c0 1.75.46 3.45 1.32 4.95L2.06 22l5.29-1.38a9.86 9.86 0 0 0 4.69 1.2c5.46 0 9.9-4.44 9.9-9.9A9.84 9.84 0 0 0 12.04 2zm0 18.15a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.1.81.83-3.02-.2-.31a8.19 8.19 0 0 1-1.26-4.4 8.23 8.23 0 0 1 8.22-8.22c2.2 0 4.26.86 5.82 2.41a8.16 8.16 0 0 1 2.4 5.82 8.23 8.23 0 0 1-8.23 8.24zm4.52-6.16c-.25-.13-1.47-.72-1.69-.8-.23-.09-.39-.13-.56.12-.16.25-.64.8-.79.97-.14.16-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.4-.42-.56-.43h-.47c-.17 0-.43.06-.66.31-.23.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.13.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.2-.58.2-1.08.15-1.18-.06-.11-.23-.17-.48-.29z"/>
+    </svg>
+    Escríbenos · 809-574-6583
+  </a>
+
+  <img class="arte" src="arte.jpg" width="970" height="1280" loading="lazy" decoding="async"
+       alt="Tiempo Para Hombres — Amor a Quisqueya. Conferencistas: Pastor Rey Matos y Pastor Popin.
+            Sábado 5 de septiembre, 3:00 P.M. a 8:00 P.M. Costo: RD$1,000 p/p. Regístrate: 809-574-6583.">
+
+  <p class="foot-fine">
+    Amor a Quisqueya · Sábado 5 de septiembre de 2026 · 3:00 – 8:00 P.M. · RD$1,000 p/p
   </p>
 </footer>
 

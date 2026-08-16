@@ -172,6 +172,80 @@ test.describe("La página", () => {
 });
 
 /* ------------------------------------------------------------------ *
+ * 1c. El pie: llamada a WhatsApp y el arte
+ * ------------------------------------------------------------------ */
+test.describe("Pie", () => {
+  test("el botón de WhatsApp no queda debajo de la barra fija", async ({ page }) => {
+    await abrir(page);
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    await page.waitForTimeout(300);
+
+    const [botonAbajo, barraArriba] = await page.evaluate(() => [
+      document.querySelector(".wa").getBoundingClientRect().bottom,
+      document.querySelector(".dock").getBoundingClientRect().top
+    ]);
+    expect(botonAbajo).toBeLessThan(barraArriba);
+
+    /* y lo mismo con la letra chiquita del final */
+    const finAbajo = await page.locator(".foot-fine").evaluate((el) => el.getBoundingClientRect().bottom);
+    expect(finAbajo).toBeLessThan(barraArriba);
+
+    /* y con días escogidos, que es cuando la barra crece */
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.click(`${dia(D1)} button.pick`);
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    await page.waitForTimeout(300);
+    const [fin2, barra2] = await page.evaluate(() => [
+      document.querySelector(".foot-fine").getBoundingClientRect().bottom,
+      document.querySelector(".dock").getBoundingClientRect().top
+    ]);
+    expect(fin2).toBeLessThan(barra2);
+  });
+
+  test("lleva al WhatsApp del número de inscripción", async ({ page }) => {
+    await abrir(page);
+    const a = page.locator("#btnWhatsApp");
+    const href = await a.getAttribute("href");
+    expect(href).toContain("https://wa.me/18095746583");
+    expect(decodeURIComponent(href)).toContain("Tiempo Para Hombres");
+    await expect(a).toHaveAttribute("target", "_blank");
+    await expect(a).toHaveAttribute("rel", /noopener/);
+    await expect(a).toContainText("809-574-6583");
+    await expect(a.locator("svg")).toBeVisible();      // el ícono
+  });
+
+  test("el arte se ve justo debajo, y no se descarga hasta hacer falta", async ({ page }) => {
+    await abrir(page);
+    const arte = page.locator("img.arte");
+    await expect(arte).toHaveAttribute("src", "arte.jpg");
+    await expect(arte).toHaveAttribute("loading", "lazy");
+    await expect(arte).toHaveAttribute("alt", /Rey Matos/);
+
+    /* va después del botón, no antes */
+    const orden = await page.evaluate(() => {
+      const b = document.querySelector(".wa"), i = document.querySelector("img.arte");
+      return b.compareDocumentPosition(i) & Node.DOCUMENT_POSITION_FOLLOWING ? "después" : "antes";
+    });
+    expect(orden).toBe("después");
+
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    await expect(arte).toBeVisible();
+    const cargada = await arte.evaluate((el) => el.complete && el.naturalWidth > 0);
+    expect(cargada).toBe(true);
+  });
+
+  test("al compartir el enlace sale el arte", async ({ page }) => {
+    await abrir(page);
+    const og = await page.evaluate(() => ({
+      img: document.querySelector('meta[property="og:image"]')?.content,
+      url: document.querySelector('meta[property="og:url"]')?.content
+    }));
+    expect(og.img).toMatch(/^https:\/\/.+\/arte\.jpg$/);
+    expect(og.url).toMatch(/^https:\/\//);
+  });
+});
+
+/* ------------------------------------------------------------------ *
  * 1b. Divisores de semana (la semana abre el domingo)
  * ------------------------------------------------------------------ */
 test.describe("Semanas", () => {
